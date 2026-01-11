@@ -1,9 +1,9 @@
-const { merge } = require('webpack-merge');
+import { merge } from 'webpack-merge';
 // const ReactRefreshPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
 // const Dotenv = require('dotenv-webpack');
-const baseConfig = require('./webpack.config');
+import baseConfig from './webpack.config.js';
 
-module.exports = merge(baseConfig, {
+export default merge(baseConfig, {
   mode: 'development',
   devtool: 'eval-source-map',
   devServer: {
