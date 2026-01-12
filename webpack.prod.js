@@ -1,23 +1,36 @@
-const { merge } = require('webpack-merge');
-const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const TerserPlugin = require("terser-webpack-plugin");
-const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
-// const Dotenv = require('dotenv-webpack');
-const baseConfig = require('./webpack.config');
+import { merge } from 'webpack-merge';
+import MiniCssExtractPlugin from 'mini-css-extract-plugin';
+import TerserPlugin from "terser-webpack-plugin";
+import CssMinimizerPlugin from "css-minimizer-webpack-plugin";
+// import Dotenv from 'dotenv-webpack';
+import baseConfig from './webpack.config.js';
+import { getStyleLoaders } from "./src/utils/loaders/styles.js";
 
-module.exports = merge(baseConfig, {
+export default merge(baseConfig, {
   mode: "production",
   devtool: "source-map",
   module: {
     rules: [
       {
-        test: /\.module\.css$/,
-        use: [MiniCssExtractPlugin.loader, "css-loader"],
+        test: /\.module\.scss$/,
+        use: getStyleLoaders(true, true),
+      },
+      {
+        test: /\.scss$/,
+        exclude: /\.module\.scss$/,
+        use: getStyleLoaders(true, false),
+      },
+      {
+        test: /\.css$/,
+        use: getStyleLoaders(true, false),
       },
     ],
   },
   plugins: [
-    new MiniCssExtractPlugin(),
+    new MiniCssExtractPlugin({
+      filename: "styles/[name].[contenthash].css",
+      chunkFilename: "styles/[id].[contenthash].css",
+    }),
     // new Dotenv({ path: '.env.production' }),
   ],
   optimization: {

@@ -15,6 +15,11 @@ export default {
   },
   resolve: {
     extensions: [".js", ".jsx", ".ts", ".tsx"],
+    alias: {
+      Components: path.resolve(__dirname, 'src/components/'),
+      Hooks: path.resolve(__dirname, 'src/hooks/'),
+      Utils: path.resolve(__dirname, 'src/utils/'),
+    },
   },
   devtool: "source-map",
   module: {
@@ -32,10 +37,6 @@ export default {
               ],
             },
         },
-      },
-      {
-        test: /\.css$/i,
-        use: ["style-loader", "css-loader"],
       },
       {
         test: /\.(png|jpe?g|gif|svg)$/i,
