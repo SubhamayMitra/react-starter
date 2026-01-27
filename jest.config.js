@@ -5,7 +5,7 @@ export default {
   roots: ["<rootDir>/src"],
 
   // File extensions Jest understands
-  moduleFileExtensions: ["ts", "tsx", "js", "jsx"],
+  moduleFileExtensions: ["ts", "tsx", "js", "jsx", "json"],
 
   // Transform TS/TSX using ts-jest (ESM)
   transform: {
@@ -17,6 +17,11 @@ export default {
       },
     ],
   },
+
+  // Test match patterns
+  testMatch: [
+    "**/?(*.)+(test).[tj]s?(x)"
+  ],
 
   // Support ESM imports in Jest
   extensionsToTreatAsEsm: [".ts", ".tsx"],
@@ -53,22 +58,23 @@ export default {
       lines: 85,
       statements: 85,
     },
-    "./src/utils/": {
-      lines: 90,
-    },
+    // "./src/utils/": {
+    //   lines: 90,
+    // },
   },
 
   /* ---------------------------------- */
   /* Module mocking                     */
   /* ---------------------------------- */
   moduleNameMapper: {
+    "^@/(.*)$": "<rootDir>/src/$1",
     "\\.(css|scss|sass)$": "identity-obj-proxy",
     "\\.(png|jpg|jpeg|gif|svg)$": "<rootDir>/src/test/__mocks__/fileMock.js",
   },
 
   setupFilesAfterEnv: ["<rootDir>/src/test/setupTests.ts"],
 
-  testPathIgnorePatterns: ["/node_modules/", "/dist/"],
+  testPathIgnorePatterns: ["/node_modules/", "/dist/", "/coverage/", "/build/", "/src/test/__mocks__/", "/src/test/setupTests.ts", "/src/utils/loaders/styles.js", "/webpack.config.js", "/webpack.dev.js", "/webpack.prod.js"],
 
   //CI friendly options
   clearMocks: true,

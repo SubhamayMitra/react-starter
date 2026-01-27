@@ -30,9 +30,14 @@ export default defineConfig([
     },
     plugins: {
       "@typescript-eslint": tseslint,
-      react,
+      react: { version: "detect" },
       "react-hooks": reactHooks,
       import: importPlugin,
+      "import/resolver": {
+    typescript: {
+      project: "./tsconfig.json"
+    }
+  },
       prettier: prettierPlugin,
     },
     rules: {

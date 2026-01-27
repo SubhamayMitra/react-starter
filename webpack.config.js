@@ -14,11 +14,12 @@ export default {
     clean: true,
   },
   resolve: {
-    extensions: [".js", ".jsx", ".ts", ".tsx"],
+    extensions: [".js", ".jsx", ".ts", ".tsx", ".json"],
     alias: {
-      Components: path.resolve(__dirname, 'src/components/'),
-      Hooks: path.resolve(__dirname, 'src/hooks/'),
-      Utils: path.resolve(__dirname, 'src/utils/'),
+      "@": path.resolve("src"),
+      // Components: path.resolve(__dirname, 'src/components/'),
+      // Hooks: path.resolve(__dirname, 'src/hooks/'),
+      // Utils: path.resolve(__dirname, 'src/utils/'),
     },
   },
   devtool: "source-map",

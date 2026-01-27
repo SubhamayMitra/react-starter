@@ -1,0 +1,30 @@
+.button {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+
+    &:hover,
+    &:focus {
+        background-color: #0056b3;
+        box-shadow: 0 2px 8px rgba(0, 123, 255, 0.15);
+        outline: none;
+    }
+
+    &:active {
+        background-color: #004080;
+    }
+
+    &:disabled {
+        background-color: #cccccc;
+        color: #666666;
+        cursor: not-allowed;
+        box-shadow: none;
+    }
+}
