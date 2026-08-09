@@ -15,7 +15,8 @@ are already wired together and working.
 - [Routing](#routing)
 - [State management (Redux Toolkit)](#state-management-redux-toolkit)
 - [HTTP service layer (Axios)](#http-service-layer-axios)
-- [Styling](#styling)
+- [Design tokens & styling](#design-tokens--styling)
+- [Component library (atomic design + Storybook)](#component-library-atomic-design--storybook)
 - [Testing](#testing)
 - [Linting & formatting](#linting--formatting)
 - [Git hooks & commit messages](#git-hooks--commit-messages)
@@ -36,7 +37,10 @@ are already wired together and working.
 - **ESLint + Prettier**, including `eslint-plugin-jsx-a11y` for accessibility linting
 - **Husky + lint-staged + commitlint**: lint/typecheck run automatically before each commit, and
   commit messages must follow Conventional Commits
-- **SCSS + CSS Modules** support
+- **SCSS + CSS Modules**, built on a token-driven design system (colors, typography, spacing,
+  borders, shadows) and shared mixins
+- **Atomic design** component structure (`atoms/` → `molecules/` → ...) with **Storybook** for
+  isolated development and living documentation
 - **`.env` support** via `dotenv-webpack`, with typed `process.env` access
 - A **GitHub Actions** workflow that lints, type-checks, tests, and builds on every push/PR
 
@@ -82,40 +86,51 @@ npm run build        # production bundle in dist/
 | `npm run test:coverage`    | Runs tests and prints a coverage report                            |
 | `npm run test:ci`          | CI-friendly test run (`--ci`, coverage, no watch)                   |
 | `npm run test:changed`     | Runs only tests related to files changed since the last commit     |
-| `npm run lint`             | Lints everything under `src/`                                      |
-| `npm run lint:fix`         | Lints `src/` and auto-fixes what it can                            |
+| `npm run lint`             | Lints everything under `src/` and `.storybook/`                    |
+| `npm run lint:fix`         | Lints and auto-fixes what it can                                   |
 | `npm run typecheck`        | Runs `tsc --noEmit` to check types without building                |
+| `npm run storybook`        | Starts Storybook at `localhost:6006`                               |
+| `npm run build-storybook`  | Builds a static Storybook site into `storybook-static/`            |
 
 ## Project structure
 
 ```
+.storybook/
+  main.ts                    Storybook config: reuses the app's own webpack style pipeline
+  preview.tsx                 Global decorators (Redux Provider, MemoryRouter) + global styles
+
 src/
-  App.tsx                  Root component; renders the router
-  index.tsx                 Entry point: StrictMode, Redux Provider, global styles
+  App.tsx                    Root component; renders the router
+  index.tsx                   Entry point: StrictMode, Redux Provider, global styles
   routes/
-    routes.tsx               Route tree definition (paths, layouts, pages, error boundaries)
-    router.tsx                The createBrowserRouter() instance built from routes.tsx
+    routes.tsx                 Route tree definition (paths, layouts, pages, error boundaries)
+    router.tsx                  The createBrowserRouter() instance built from routes.tsx
   layouts/
-    RootLayout.tsx            Shared page shell: header/nav + <Outlet /> for child routes
+    RootLayout.tsx              Shared page shell: header/nav + <Outlet /> for child routes
   pages/
-    Home/                      Landing page
-    NotFound/                  Rendered for unmatched routes (404)
-    RouteError/                Rendered by React Router's errorElement on render/loader errors
-  components/
-    Button/, Counter/          Reusable UI components
+    Home/                        Landing page
+    NotFound/                    Rendered for unmatched routes (404)
+    RouteError/                  Rendered by React Router's errorElement on render/loader errors
+  components/                  Atomic-design component library (see below)
+    atoms/Button/
+    molecules/Counter/
   features/
-    Counter/counterSlice.ts     Redux Toolkit slice, organized by feature
+    Counter/counterSlice.ts       Redux Toolkit slice, organized by feature
   store/
-    index.ts                    configureStore() setup
-    middleware/                  Custom Redux middleware (error logging)
+    index.ts                      configureStore() setup
+    middleware/                    Custom Redux middleware (error logging)
   services/
-    http/httpClient.ts           Shared Axios instance with interceptors
+    http/httpClient.ts             Shared Axios instance with interceptors
+  styles/
+    tokens/                        Design tokens: colors, typography, spacing, borders, shadows,
+                                    breakpoints, z-index — the single source of truth for theming
+    mixins/                        SCSS mixins built on top of the tokens
+    global.scss                    Base styles; emits the tokens as CSS custom properties
   test/
-    setupTests.ts                 Jest setup: jest-dom, MSW server lifecycle
-    polyfills.*.ts                 Node polyfills needed for React Router/MSW under jsdom
-    __mocks__/handlers.ts          MSW request handlers used in tests
-    __mocks__/server.ts            MSW node server built from the handlers
-  styles/, style.css              Global styles
+    setupTests.ts                   Jest setup: jest-dom, MSW server lifecycle
+    polyfills.*.ts                   Node polyfills needed for React Router/MSW under jsdom
+    __mocks__/handlers.ts            MSW request handlers used in tests
+    __mocks__/server.ts              MSW node server built from the handlers
   global.d.ts                     Ambient module/type declarations (CSS modules, env vars)
 ```
 
@@ -186,11 +201,88 @@ export const getUser = (id: string) =>
   httpClient.get(`/users/${id}`).then((res) => res.data);
 ```
 
-## Styling
+## Design tokens & styling
 
-- Global styles: `src/style.css` and `src/styles/global.scss`, both imported once in
-  `src/index.tsx`.
-- Component styles: SCSS Modules (`*.module.scss`), imported per component.
+Theming is token-driven, not hardcoded per component.
+
+- `src/styles/tokens/` — SCSS maps for colors (primitive palette + a semantic layer: `bg`,
+  `text`, `primary`, `danger`, etc.), typography (font sizes/weights/line-heights), spacing (4px
+  grid), border radii/widths, shadows, breakpoints, and z-index.
+- Colors, spacing, typography, radii, and shadows are also emitted as **CSS custom properties**
+  on `:root` (via `tokens.root-variables` in `src/styles/global.scss`) — e.g. `var(--color-primary)`,
+  `var(--space-4)`. This is what lets a future theme (dark mode, brand variants) override a subset
+  of values at runtime without touching component styles.
+- `src/styles/mixins/` — SCSS mixins built on the tokens: `mixins.text(...)` for full type
+  styles, `mixins.flex-center` / `flex-between` / `flex-column`, `mixins.respond-to(...)` for
+  breakpoints, `mixins.visually-hidden` for accessible hide-visually content.
+- Component styles are **SCSS Modules** (`*.module.scss`). Import the compiled classes and use
+  them — don't hardcode literal class-name strings:
+
+  ```tsx
+  import styles from "./Thing.module.scss";
+  <div className={styles.thing} />;
+  ```
+
+  Any `.module.scss` can pull in tokens/mixins with a path relative to `src/` (configured via
+  `sassOptions.loadPaths` in `src/utils/loaders/styles.js`), regardless of nesting depth:
+
+  ```scss
+  @use "styles/tokens" as tokens;
+  @use "styles/mixins" as mixins;
+  ```
+
+- Use [`clsx`](https://github.com/lukeed/clsx) to combine a base class with variant/consumer
+  classes instead of overwriting `className` (see `Button`).
+
+## Component library (atomic design + Storybook)
+
+`src/components/` follows [atomic design](https://atomicdesign.bradfrost.com/) — build small,
+composable pieces and combine them upward, rather than one-off page-specific markup:
+
+- **`atoms/`** — smallest building blocks, e.g. `Button` (a single element, a handful of
+  variants, no app state).
+- **`molecules/`** — small groups of atoms (+ light logic) that form a distinct unit, e.g.
+  `Counter` (composes the `Button` atom with `counterSlice` state).
+- Larger groupings (organisms, templates) aren't needed yet at this app's size — `layouts/` and
+  `pages/` already cover that role. Add `organisms/` under `components/` if/when a
+  self-contained, composite section (e.g. a full search bar with results) needs one.
+
+Each component folder is self-contained and exposes a barrel:
+
+```
+src/components/atoms/Button/
+  Button.tsx
+  Button.module.scss
+  Button.test.tsx
+  Button.stories.tsx
+  index.ts
+```
+
+Rolled up through `atoms/index.ts` → `components/index.ts`, so consumers do:
+
+```tsx
+import { Button, Counter } from "@/components";
+```
+
+**Storybook** (`npm run storybook`, at `localhost:6006`) is where components are developed and
+documented in isolation:
+
+- `.storybook/main.ts` reuses the app's own `getStyleLoaders` webpack helper, so a component
+  renders in Storybook exactly as it does in the real app (same tokens, same SCSS Modules
+  pipeline).
+- `.storybook/preview.tsx` globally wraps every story in `<MemoryRouter>` and the real Redux
+  `<Provider>`, so stories don't need to set that up individually — `Counter`'s story is a plain
+  `{}`.
+- Every component ships a `*.stories.tsx` (see `Button.stories.tsx`, `Counter.stories.tsx`) with
+  `tags: ["autodocs"]` for an auto-generated docs page, and uses `argTypes`/`args` so props are
+  explorable via Storybook's Controls panel.
+- `eslint-plugin-storybook` (wired into `eslint.config.js`) lints story files for common mistakes
+  (missing exports, malformed `meta`, etc.). `@storybook/addon-a11y` surfaces accessibility
+  issues per story.
+
+When adding a component: create it under `atoms/` or `molecules/` as appropriate, write its
+`.module.scss` against the tokens/mixins, add a `.test.tsx`, and add a `.stories.tsx` — the
+barrels and Storybook config pick it up automatically.
 
 ## Testing
 
@@ -241,7 +333,8 @@ Common types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`. See
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs on every push to `main` and every pull request: install → lint →
-typecheck → test (with coverage) → build. All four must pass for the workflow to succeed.
+typecheck → test (with coverage) → build → build-storybook. All steps must pass for the workflow
+to succeed.
 
 ## Building for production
 

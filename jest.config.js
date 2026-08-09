@@ -45,6 +45,7 @@ export default {
     "!src/**/index.tsx",
     "!src/test/**",
     "!src/**/__mocks__/**",
+    "!src/**/*.stories.tsx",
   ],
 
   coverageDirectory: "<rootDir>/coverage",

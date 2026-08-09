@@ -6,6 +6,7 @@ import jsxA11y from "eslint-plugin-jsx-a11y";
 import importPlugin from "eslint-plugin-import";
 import prettierPlugin from "eslint-plugin-prettier";
 import prettierConfig from "eslint-config-prettier";
+import storybook from "eslint-plugin-storybook";
 
 // eslint.config.js
 
@@ -81,6 +82,7 @@ export default defineConfig([
       "import/resolver": { typescript: {} },
     },
   },
+  ...storybook.configs["flat/recommended"],
   {
     ignores: ["dist/**", "node_modules/**"],
   },

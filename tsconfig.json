@@ -49,6 +49,7 @@
   "exclude": [
     "coverage",
     "dist",
+    "storybook-static",
     "eslint.config.js",
     "jest.config.js",
     "postcss.config.js",
