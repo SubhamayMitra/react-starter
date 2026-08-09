@@ -1,8 +1,8 @@
 import React from "react";
 
-import "./Home.module.scss";
-import Button from "@/components";
-import Counter from "@/components/Counter/Counter";
+import { Button, Counter } from "@/components";
+
+import styles from "./Home.module.scss";
 
 const Home: React.FC = () => {
   const handleClick = () => {
@@ -10,10 +10,10 @@ const Home: React.FC = () => {
   };
 
   return (
-    <div className="home-container">
-      <h1 className="home-title">Welcome to the Home Page</h1>
-      <h2 className="home-subtitle">This is a simple subtitle</h2>
-      <div className="home-content">
+    <div className={styles.homeContainer}>
+      <h1 className={styles.homeTitle}>Welcome to the Home Page</h1>
+      <h2 className={styles.homeSubtitle}>This is a simple subtitle</h2>
+      <div className={styles.homeContent}>
         <p>This is some content for the home page.</p>
       </div>
       <Button onClick={handleClick}>Click Me</Button>

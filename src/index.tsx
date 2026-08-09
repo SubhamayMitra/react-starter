@@ -3,7 +3,6 @@ import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 
 import App from "./App";
-import "./style.css";
 import "./styles/global.scss";
 import { store } from "./store";
 

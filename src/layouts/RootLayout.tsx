@@ -1,20 +1,20 @@
 import React from "react";
 import { Link, Outlet } from "react-router-dom";
 
-import "./RootLayout.module.scss";
+import styles from "./RootLayout.module.scss";
 
 const RootLayout: React.FC = () => {
   return (
-    <div className="app-shell">
-      <header className="app-header">
-        <Link to="/" className="app-title">
+    <div className={styles.appShell}>
+      <header className={styles.appHeader}>
+        <Link to="/" className={styles.appTitle}>
           React Starter
         </Link>
-        <nav className="app-nav">
+        <nav className={styles.appNav}>
           <Link to="/">Home</Link>
         </nav>
       </header>
-      <main className="app-main">
+      <main className={styles.appMain}>
         <Outlet />
       </main>
     </div>

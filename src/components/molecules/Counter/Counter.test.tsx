@@ -57,7 +57,7 @@ describe("Counter component", () => {
     );
     const buttons = getAllByRole("button");
     buttons.forEach((btn) => {
-      expect(btn).toHaveClass("counter__button");
+      expect(btn).toHaveClass("counterButton");
     });
   });
 

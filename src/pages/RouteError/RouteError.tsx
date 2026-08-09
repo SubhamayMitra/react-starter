@@ -1,7 +1,7 @@
 import React from "react";
 import { isRouteErrorResponse, Link, useRouteError } from "react-router-dom";
 
-import "./RouteError.module.scss";
+import styles from "./RouteError.module.scss";
 
 const getErrorMessage = (error: unknown): string => {
   if (isRouteErrorResponse(error)) {
@@ -17,7 +17,7 @@ const RouteError: React.FC = () => {
   const error = useRouteError();
 
   return (
-    <div className="route-error">
+    <div className={styles.routeError}>
       <h1>Oops!</h1>
       <p>{getErrorMessage(error)}</p>
       <Link to="/">Go back home</Link>

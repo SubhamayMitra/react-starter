@@ -32,6 +32,20 @@ describe("Button", () => {
     const { getByRole } = render(<Button disabled>Disabled</Button>);
     expect(getByRole("button")).toBeDisabled();
   });
-});
 
-// We recommend installing an extension to run jest tests.
+  it("defaults to the primary variant without an extra variant class", () => {
+    const { getByRole } = render(<Button>Primary</Button>);
+    expect(getByRole("button")).toHaveClass("button");
+    expect(getByRole("button")).not.toHaveClass("secondary", "danger");
+  });
+
+  it("applies the matching class for a non-default variant", () => {
+    const { getByRole } = render(<Button variant="danger">Delete</Button>);
+    expect(getByRole("button")).toHaveClass("button", "danger");
+  });
+
+  it("merges a consumer-supplied className instead of overwriting it", () => {
+    const { getByRole } = render(<Button className="custom">Custom</Button>);
+    expect(getByRole("button")).toHaveClass("button", "custom");
+  });
+});

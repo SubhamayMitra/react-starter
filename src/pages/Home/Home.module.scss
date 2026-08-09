@@ -1,32 +1,36 @@
+@use "styles/mixins" as mixins;
+
 .homeContainer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    padding: 2rem;
+  @include mixins.flex-column;
+  align-items: center;
+  min-height: 100vh;
+  padding: var(--space-8);
+  background: linear-gradient(
+    135deg,
+    var(--color-bg) 0%,
+    var(--color-bg-accent) 100%
+  );
 }
 
 .homeTitle {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: #2d3748;
-    margin-bottom: 1rem;
-    text-align: center;
+  @include mixins.text($size: "4xl", $weight: "bold");
+  margin: 0 0 var(--space-4);
+  color: var(--color-text);
+  text-align: center;
 }
 
 .homeSubtitle {
-    font-size: 1.25rem;
-    color: #4a5568;
-    margin-bottom: 2rem;
-    text-align: center;
+  @include mixins.text($size: "xl");
+  margin: 0 0 var(--space-8);
+  color: var(--color-text-muted);
+  text-align: center;
 }
 
 .homeContent {
-    max-width: 800px;
-    width: 100%;
-    background: #fff;
-    border-radius: 1rem;
-    box-shadow: 0 4px 24px rgba(44, 62, 80, 0.08);
-    padding: 2rem;
+  width: 100%;
+  max-width: 800px;
+  padding: var(--space-8);
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-base);
 }

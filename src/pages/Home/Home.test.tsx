@@ -3,7 +3,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 
 import Home from "./Home";
 
-// Mock Button and Counter components
+// Mock the atoms/molecules barrel used by Home
 jest.mock("@/components", () => {
   function ButtonMock({
     onClick,
@@ -11,13 +11,10 @@ jest.mock("@/components", () => {
   }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
     return <button onClick={onClick}>{children}</button>;
   }
-  return ButtonMock;
-});
-jest.mock("@/components/Counter/Counter", () => {
   function CounterMock() {
     return <div>Counter Component</div>;
   }
-  return CounterMock;
+  return { Button: ButtonMock, Counter: CounterMock };
 });
 
 describe("Home", () => {
@@ -59,9 +56,9 @@ describe("Home", () => {
 
   it("has correct class names for structure", () => {
     const { container } = render(<Home />);
-    expect(container.querySelector(".home-container")).toBeInTheDocument();
-    expect(container.querySelector(".home-title")).toBeInTheDocument();
-    expect(container.querySelector(".home-subtitle")).toBeInTheDocument();
-    expect(container.querySelector(".home-content")).toBeInTheDocument();
+    expect(container.querySelector(".homeContainer")).toBeInTheDocument();
+    expect(container.querySelector(".homeTitle")).toBeInTheDocument();
+    expect(container.querySelector(".homeSubtitle")).toBeInTheDocument();
+    expect(container.querySelector(".homeContent")).toBeInTheDocument();
   });
 });

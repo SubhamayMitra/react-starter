@@ -1,0 +1,68 @@
+@use "sass:map";
+
+// Primitive palette — never reference these directly from a component.
+// Use the semantic map below (or the CSS custom properties it generates)
+// so a future theme (e.g. dark mode) only has to change values in one place.
+$gray: (
+  "50": #f7fafc,
+  "100": #edf2f7,
+  "200": #e2e8f0,
+  "300": #cbd5e0,
+  "400": #a0aec0,
+  "500": #718096,
+  "600": #4a5568,
+  "700": #2d3748,
+  "800": #1a202c,
+  "900": #171923,
+);
+
+$blue: (
+  "50": #ebf8ff,
+  "100": #bee3f8,
+  "300": #63b3ed,
+  "500": #3182ce,
+  "700": #2b6cb0,
+);
+
+$red: (
+  "50": #fff5f5,
+  "300": #fc8181,
+  "500": #e53e3e,
+  "700": #c53030,
+);
+
+$green: (
+  "50": #f0fff4,
+  "300": #68d391,
+  "500": #38a169,
+  "700": #2f855a,
+);
+
+$yellow: (
+  "50": #fffff0,
+  "300": #f6e05e,
+  "500": #d69e2e,
+  "700": #b7791f,
+);
+
+$white: #ffffff;
+
+// Semantic tokens: what components, mixins, and the generated CSS custom
+// properties are actually built from.
+$semantic: (
+  "bg": map.get($gray, "50"),
+  "bg-elevated": $white,
+  "bg-accent": map.get($blue, "100"),
+  "bg-inverse": map.get($gray, "700"),
+  "text": map.get($gray, "800"),
+  "text-muted": map.get($gray, "600"),
+  "text-inverse": $white,
+  "border": map.get($gray, "200"),
+  "primary": map.get($blue, "500"),
+  "primary-hover": map.get($blue, "700"),
+  "primary-contrast": $white,
+  "danger": map.get($red, "500"),
+  "danger-hover": map.get($red, "700"),
+  "success": map.get($green, "500"),
+  "warning": map.get($yellow, "500"),
+);

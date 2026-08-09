@@ -1,0 +1,56 @@
+// Re-export every token partial so consumers can do a single
+// `@use "styles/tokens" as tokens;` and get tokens.$semantic, tokens.$spacing,
+// tokens.root-variables, etc.
+@forward "colors";
+@forward "typography";
+@forward "spacing";
+@forward "borders";
+@forward "shadows";
+@forward "breakpoints";
+@forward "z-index";
+
+@use "colors";
+@use "typography";
+@use "spacing";
+@use "borders";
+@use "shadows";
+
+// Colors are exposed as CSS custom properties (var(--color-*)) so a theme
+// (e.g. dark mode) can override a subset of them at runtime — on :root or a
+// [data-theme="dark"] selector — without touching component styles.
+//
+// Spacing/typography/border/shadow tokens are exposed as CSS custom
+// properties too, for consistency and for anything (inline styles, non-SCSS
+// tooling) that needs them outside a component's own .module.scss. Inside
+// SCSS, prefer the mixins in styles/mixins, which read the maps directly at
+// compile time.
+@mixin root-variables {
+  :root {
+    @each $name, $value in colors.$semantic {
+      --color-#{$name}: #{$value};
+    }
+    @each $name, $value in spacing.$spacing {
+      --space-#{$name}: #{$value};
+    }
+    @each $name, $value in borders.$border-radius {
+      --radius-#{$name}: #{$value};
+    }
+    @each $name, $value in borders.$border-width {
+      --border-width-#{$name}: #{$value};
+    }
+    @each $name, $value in shadows.$shadow {
+      --shadow-#{$name}: #{$value};
+    }
+    @each $name, $value in typography.$font-size {
+      --font-size-#{$name}: #{$value};
+    }
+    @each $name, $value in typography.$font-weight {
+      --font-weight-#{$name}: #{$value};
+    }
+    @each $name, $value in typography.$line-height {
+      --line-height-#{$name}: #{$value};
+    }
+    --font-family-base: #{typography.$font-family-base};
+    --font-family-mono: #{typography.$font-family-mono};
+  }
+}

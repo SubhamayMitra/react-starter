@@ -1,0 +1,9 @@
+// Compile-time only — CSS custom properties can't be read inside a media
+// query, so these stay as plain SCSS values, consumed via the
+// mixins.respond-to() mixin.
+$breakpoints: (
+  "sm": 480px,
+  "md": 768px,
+  "lg": 1024px,
+  "xl": 1280px,
+);
