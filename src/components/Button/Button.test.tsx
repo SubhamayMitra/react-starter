@@ -1,36 +1,37 @@
-import React from 'react';
-import { render } from '@testing-library/react';
-import { fireEvent } from '@testing-library/dom';
-import Button from './Button';
+import React from "react";
+import { render } from "@testing-library/react";
+import { fireEvent } from "@testing-library/dom";
 
-describe('Button', () => {
-    it('renders children correctly', () => {
-        const { getByText } = render(<Button>Click Me</Button>);
-        expect(getByText('Click Me')).toBeInTheDocument();
-    });
+import Button from "./Button";
 
-    it('passes props to the button element', () => {
-        const { getByRole } = render(<Button type="submit">Submit</Button>);
-        const button = getByRole('button');
-        expect(button).toHaveAttribute('type', 'submit');
-    });
+describe("Button", () => {
+  it("renders children correctly", () => {
+    const { getByText } = render(<Button>Click Me</Button>);
+    expect(getByText("Click Me")).toBeInTheDocument();
+  });
 
-    it('calls onClick handler when clicked', () => {
-        const handleClick = jest.fn();
-        const { getByRole } = render(<Button onClick={handleClick}>Click</Button>);
-        fireEvent.click(getByRole('button'));
-        expect(handleClick).toHaveBeenCalledTimes(1);
-    });
+  it("passes props to the button element", () => {
+    const { getByRole } = render(<Button type="submit">Submit</Button>);
+    const button = getByRole("button");
+    expect(button).toHaveAttribute("type", "submit");
+  });
 
-    it('applies className "button"', () => {
-        const { getByRole } = render(<Button>Test</Button>);
-        expect(getByRole('button')).toHaveClass('button');
-    });
+  it("calls onClick handler when clicked", () => {
+    const handleClick = jest.fn();
+    const { getByRole } = render(<Button onClick={handleClick}>Click</Button>);
+    fireEvent.click(getByRole("button"));
+    expect(handleClick).toHaveBeenCalledTimes(1);
+  });
 
-    it('is disabled when disabled prop is true', () => {
-        const { getByRole } = render(<Button disabled>Disabled</Button>);
-        expect(getByRole('button')).toBeDisabled();
-    });
+  it("applies the button class name", () => {
+    const { getByRole } = render(<Button>Test</Button>);
+    expect(getByRole("button")).toHaveClass("button");
+  });
+
+  it("is disabled when disabled prop is true", () => {
+    const { getByRole } = render(<Button disabled>Disabled</Button>);
+    expect(getByRole("button")).toBeDisabled();
+  });
 });
 
 // We recommend installing an extension to run jest tests.

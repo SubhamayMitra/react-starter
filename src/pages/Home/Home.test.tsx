@@ -1,39 +1,67 @@
-import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
-import Home from './Home';
+import React from "react";
+import { render, screen, fireEvent } from "@testing-library/react";
 
-describe('Home Page', () => {
-    beforeEach(() => {
-        jest.spyOn(window, 'alert').mockImplementation(() => {});
-    });
+import Home from "./Home";
 
-    afterEach(() => {
-        jest.restoreAllMocks();
-    });
+// Mock Button and Counter components
+jest.mock("@/components", () => {
+  function ButtonMock({
+    onClick,
+    children,
+  }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
+    return <button onClick={onClick}>{children}</button>;
+  }
+  return ButtonMock;
+});
+jest.mock("@/components/Counter/Counter", () => {
+  function CounterMock() {
+    return <div>Counter Component</div>;
+  }
+  return CounterMock;
+});
 
-    it('renders the main title', () => {
-        render(<Home />);
-        expect(screen.getByText('Welcome to the Home Page')).toBeInTheDocument();
-    });
+describe("Home", () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
 
-    it('renders the subtitle', () => {
-        render(<Home />);
-        expect(screen.getByText('This is a simple subtitle')).toBeInTheDocument();
-    });
+  it("renders the main headings", () => {
+    render(<Home />);
+    expect(screen.getByText("Welcome to the Home Page")).toBeInTheDocument();
+    expect(screen.getByText("This is a simple subtitle")).toBeInTheDocument();
+  });
 
-    it('renders the content paragraph', () => {
-        render(<Home />);
-        expect(screen.getByText('This is some content for the home page.')).toBeInTheDocument();
-    });
+  it("renders the content paragraph", () => {
+    render(<Home />);
+    expect(
+      screen.getByText("This is some content for the home page."),
+    ).toBeInTheDocument();
+  });
 
-    it('renders the Button component', () => {
-        render(<Home />);
-        expect(screen.getByRole('button', { name: /click me/i })).toBeInTheDocument();
-    });
+  it("renders the Button with correct text", () => {
+    render(<Home />);
+    expect(
+      screen.getByRole("button", { name: /click me/i }),
+    ).toBeInTheDocument();
+  });
 
-    it('calls alert when the button is clicked', () => {
-        render(<Home />);
-        fireEvent.click(screen.getByRole('button', { name: /click me/i }));
-        expect(window.alert).toHaveBeenCalledWith('Button clicked!');
-    });
+  it("shows alert when Button is clicked", () => {
+    window.alert = jest.fn();
+    render(<Home />);
+    fireEvent.click(screen.getByRole("button", { name: /click me/i }));
+    expect(window.alert).toHaveBeenCalledWith("Button clicked!");
+  });
+
+  it("renders the Counter component", () => {
+    render(<Home />);
+    expect(screen.getByText("Counter Component")).toBeInTheDocument();
+  });
+
+  it("has correct class names for structure", () => {
+    const { container } = render(<Home />);
+    expect(container.querySelector(".home-container")).toBeInTheDocument();
+    expect(container.querySelector(".home-title")).toBeInTheDocument();
+    expect(container.querySelector(".home-subtitle")).toBeInTheDocument();
+    expect(container.querySelector(".home-content")).toBeInTheDocument();
+  });
 });

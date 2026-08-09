@@ -18,11 +18,7 @@
     "resolveJsonModule": true,
     "esModuleInterop": true,
 
-    "types": ["jest", "@testing-library/jest-dom"],
-    // For nodejs:
-    // "lib": ["esnext"],
-    // "types": ["node"],
-    // and npm install -D @types/node
+    "types": ["node", "jest", "@testing-library/jest-dom"],
 
     // Other Outputs
     "sourceMap": true,

@@ -1,12 +1,13 @@
-import { merge } from 'webpack-merge';
+import { merge } from "webpack-merge";
 // const ReactRefreshPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
-// const Dotenv = require('dotenv-webpack');
-import baseConfig from './webpack.config.js';
+import Dotenv from "dotenv-webpack";
+
+import baseConfig from "./webpack.config.js";
 import { getStyleLoaders } from "./src/utils/loaders/styles.js";
 
 export default merge(baseConfig, {
-  mode: 'development',
-  devtool: 'eval-source-map',
+  mode: "development",
+  devtool: "eval-source-map",
   devServer: {
     static: "./dist",
     hot: true,
@@ -35,6 +36,6 @@ export default merge(baseConfig, {
   },
   plugins: [
     // new ReactRefreshPlugin(),
-    // new Dotenv({ path: '.env.development' }),
+    new Dotenv({ path: "./.env", systemvars: true }),
   ],
 });

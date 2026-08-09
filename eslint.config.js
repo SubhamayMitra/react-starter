@@ -1,8 +1,9 @@
 import tseslint from "@typescript-eslint/eslint-plugin";
 import tsparser from "@typescript-eslint/parser";
-import react from 'eslint-plugin-react';
-import reactHooks from 'eslint-plugin-react-hooks';
-import importPlugin from 'eslint-plugin-import';
+import react from "eslint-plugin-react";
+import reactHooks from "eslint-plugin-react-hooks";
+import jsxA11y from "eslint-plugin-jsx-a11y";
+import importPlugin from "eslint-plugin-import";
 import prettierPlugin from "eslint-plugin-prettier";
 import prettierConfig from "eslint-config-prettier";
 
@@ -30,14 +31,15 @@ export default defineConfig([
     },
     plugins: {
       "@typescript-eslint": tseslint,
-      react: { version: "detect" },
+      react,
       "react-hooks": reactHooks,
+      "jsx-a11y": jsxA11y,
       import: importPlugin,
       "import/resolver": {
-    typescript: {
-      project: "./tsconfig.json"
-    }
-  },
+        typescript: {
+          project: "./tsconfig.json",
+        },
+      },
       prettier: prettierPlugin,
     },
     rules: {
@@ -47,6 +49,7 @@ export default defineConfig([
       ...tseslint.configs.recommended.rules,
       ...react.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
+      ...jsxA11y.configs.recommended.rules,
 
       /* ---------------------------------- */
       /* Prettier                           */
@@ -58,6 +61,8 @@ export default defineConfig([
       /* Project rules                      */
       /* ---------------------------------- */
       "react/react-in-jsx-scope": "off",
+      // TypeScript already validates props; this rule can't see TS types.
+      "react/prop-types": "off",
       "@typescript-eslint/no-unused-vars": "warn",
       "@typescript-eslint/explicit-function-return-type": "off",
 
@@ -70,8 +75,6 @@ export default defineConfig([
       ],
 
       "no-console": "warn",
-      semi: ["error", "always"],
-      quotes: ["error", "double"],
     },
     settings: {
       react: { version: "detect" },

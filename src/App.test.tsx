@@ -1,36 +1,19 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
+import { Provider } from "react-redux";
+
 import App from "./App";
+import { store } from "./store";
 
-describe("App component", () => {
-    test("renders the main heading", () => {
-        render(<App />);
-        expect(
-            screen.getByRole("heading", {
-                name: /Hello!! React \+ Webpack \+ TypeScript 🚀/i,
-            })
-        ).toBeInTheDocument();
-    });
+describe("App", () => {
+  it("renders the root layout and the default (Home) route", () => {
+    render(
+      <Provider store={store}>
+        <App />
+      </Provider>,
+    );
 
-    test("renders the boilerplate project structure text", () => {
-        render(<App />);
-        expect(
-            screen.getByText(/Boilerplate project structure/i)
-        ).toBeInTheDocument();
-    });
-
-    test("renders the edit src/App.tsx instruction", () => {
-        render(<App />);
-        expect(
-            screen.getByText(/Get started by editing/i)
-        ).toBeInTheDocument();
-        expect(
-            screen.getByText(/src\/App\.tsx/i)
-        ).toBeInTheDocument();
-    });
-
-    test("renders the happy coding message", () => {
-        render(<App />);
-        expect(screen.getByText(/Happy coding!/i)).toBeInTheDocument();
-    });
+    expect(screen.getByText("React Starter")).toBeInTheDocument();
+    expect(screen.getByText("Welcome to the Home Page")).toBeInTheDocument();
+  });
 });

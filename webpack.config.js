@@ -1,5 +1,6 @@
 import path, { dirname } from "path";
-import { fileURLToPath } from 'url';
+import { fileURLToPath } from "url";
+
 import HtmlWebpackPlugin from "html-webpack-plugin";
 import { CleanWebpackPlugin } from "clean-webpack-plugin";
 const __filename = fileURLToPath(import.meta.url);
@@ -31,12 +32,12 @@ export default {
         use: {
           loader: "babel-loader",
           options: {
-              presets: [
-                "@babel/preset-env",
-                "@babel/preset-react",
-                "@babel/preset-typescript",
-              ],
-            },
+            presets: [
+              "@babel/preset-env",
+              "@babel/preset-react",
+              "@babel/preset-typescript",
+            ],
+          },
         },
       },
       {
@@ -50,6 +51,7 @@ export default {
     new HtmlWebpackPlugin({
       template: "./src/index.html",
       filename: "index.html",
+      favicon: "./src/assets/favicon.svg",
     }),
   ],
 };

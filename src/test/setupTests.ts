@@ -1,3 +1,7 @@
 import "@testing-library/jest-dom";
 
-// expect(screen.getByText("Hello")).toBeInTheDocument();
+import { server } from "./__mocks__/server";
+
+beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
+afterEach(() => server.resetHandlers());
+afterAll(() => server.close());

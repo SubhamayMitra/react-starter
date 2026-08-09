@@ -1,9 +1,10 @@
-import { merge } from 'webpack-merge';
-import MiniCssExtractPlugin from 'mini-css-extract-plugin';
+import { merge } from "webpack-merge";
+import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import TerserPlugin from "terser-webpack-plugin";
 import CssMinimizerPlugin from "css-minimizer-webpack-plugin";
-// import Dotenv from 'dotenv-webpack';
-import baseConfig from './webpack.config.js';
+import Dotenv from "dotenv-webpack";
+
+import baseConfig from "./webpack.config.js";
 import { getStyleLoaders } from "./src/utils/loaders/styles.js";
 
 export default merge(baseConfig, {
@@ -31,7 +32,7 @@ export default merge(baseConfig, {
       filename: "styles/[name].[contenthash].css",
       chunkFilename: "styles/[id].[contenthash].css",
     }),
-    // new Dotenv({ path: '.env.production' }),
+    new Dotenv({ path: "./.env", systemvars: true }),
   ],
   optimization: {
     minimize: true,
