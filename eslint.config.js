@@ -7,11 +7,7 @@ import importPlugin from "eslint-plugin-import";
 import prettierPlugin from "eslint-plugin-prettier";
 import prettierConfig from "eslint-config-prettier";
 import storybook from "eslint-plugin-storybook";
-
-// eslint.config.js
-
 import { defineConfig } from "eslint/config";
-import ts from "typescript";
 
 export default defineConfig([
   {
@@ -36,11 +32,6 @@ export default defineConfig([
       "react-hooks": reactHooks,
       "jsx-a11y": jsxA11y,
       import: importPlugin,
-      "import/resolver": {
-        typescript: {
-          project: "./tsconfig.json",
-        },
-      },
       prettier: prettierPlugin,
     },
     rules: {
@@ -79,7 +70,14 @@ export default defineConfig([
     },
     settings: {
       react: { version: "detect" },
-      "import/resolver": { typescript: {} },
+      "import/resolver": {
+        typescript: {
+          project: [
+            "apps/react-starter/tsconfig.json",
+            "packages/nova-ui/tsconfig.json",
+          ],
+        },
+      },
     },
   },
   ...storybook.configs["flat/recommended"],

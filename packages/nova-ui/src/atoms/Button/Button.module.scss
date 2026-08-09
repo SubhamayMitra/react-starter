@@ -1,0 +1,54 @@
+@use "../../mixins" as mixins;
+
+.button {
+  @include mixins.text($size: "base", $weight: "semibold");
+  display: inline-block;
+  padding: var(--space-2) var(--space-6);
+  color: var(--color-primary-contrast);
+  background-color: var(--color-primary);
+  border: var(--border-width-none) solid transparent;
+  border-radius: var(--radius-base);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-primary-hover);
+    box-shadow: var(--shadow-sm);
+    outline: none;
+  }
+
+  &:active {
+    background-color: var(--color-primary-hover);
+  }
+
+  &:disabled {
+    background-color: var(--color-border);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+.secondary {
+  color: var(--color-primary);
+  background-color: transparent;
+  border-color: var(--color-primary);
+  border-width: var(--border-width-thin);
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-bg);
+  }
+}
+
+.danger {
+  background-color: var(--color-danger);
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-danger-hover);
+  }
+}

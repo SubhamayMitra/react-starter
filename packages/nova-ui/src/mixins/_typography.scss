@@ -1,0 +1,11 @@
+@use "sass:map";
+@use "../tokens/typography" as typography;
+
+// Applies a full type style (size, weight, line-height, family) from the
+// typography tokens in one call, e.g. `@include type.text("2xl", "bold");`
+@mixin text($size: "base", $weight: "regular", $line-height: "base") {
+  font-family: typography.$font-family-base;
+  font-size: map.get(typography.$font-size, $size);
+  font-weight: map.get(typography.$font-weight, $weight);
+  line-height: map.get(typography.$line-height, $line-height);
+}

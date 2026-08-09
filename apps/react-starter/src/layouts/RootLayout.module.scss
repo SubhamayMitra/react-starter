@@ -1,0 +1,38 @@
+@use "nova-ui/src/mixins" as mixins;
+
+.appShell {
+  @include mixins.flex-column;
+  min-height: 100vh;
+}
+
+.appHeader {
+  @include mixins.flex-between;
+  padding: var(--space-4) var(--space-8);
+  color: var(--color-text-inverse);
+  background: var(--color-bg-inverse);
+}
+
+.appTitle {
+  @include mixins.text($size: "xl", $weight: "bold");
+  color: var(--color-text-inverse);
+  text-decoration: none;
+}
+
+.appNav {
+  @include mixins.flex-center;
+  gap: var(--space-6);
+}
+
+.appNav a {
+  color: var(--color-border);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-text-inverse);
+    text-decoration: underline;
+  }
+}
+
+.appMain {
+  flex: 1;
+}

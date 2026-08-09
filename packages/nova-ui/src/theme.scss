@@ -1,0 +1,6 @@
+// The public stylesheet entry. Consumers import this once (bundled together
+// with component styles into dist/index.css) to get the design tokens as
+// CSS custom properties on :root.
+@use "tokens";
+
+@include tokens.root-variables;

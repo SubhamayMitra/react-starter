@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": "src",
+    "paths": {
+      "@/*": ["*"]
+    }
+  },
+  "exclude": [
+    "coverage",
+    "dist",
+    "storybook-static",
+    "../../eslint.config.js",
+    "jest.config.js",
+    "postcss.config.js",
+    "src/test/__mocks__",
+    "src/utils/loaders/styles.js",
+    "src/utils/loaders/styles.test.js",
+    "webpack.config.js",
+    "webpack.dev.js",
+    "webpack.prod.js"
+  ]
+}
