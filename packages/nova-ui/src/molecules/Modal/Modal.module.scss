@@ -1,0 +1,33 @@
+@use "sass:map";
+@use "../../mixins" as mixins;
+@use "../../tokens/z-index" as zindex;
+
+.overlay {
+  @include mixins.flex-center;
+  position: fixed;
+  inset: 0;
+  z-index: map.get(zindex.$z-index, "modal");
+  padding: var(--space-4);
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.panel {
+  width: 100%;
+  max-width: 28rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--space-6);
+  background-color: var(--color-bg-elevated);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.title {
+  @include mixins.text($size: "lg", $weight: "semibold");
+  margin: 0 0 var(--space-4);
+  color: var(--color-text);
+}

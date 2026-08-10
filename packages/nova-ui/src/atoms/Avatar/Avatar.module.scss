@@ -1,0 +1,44 @@
+@use "../../mixins" as mixins;
+
+.avatar {
+  @include mixins.flex-center;
+  flex-shrink: 0;
+  overflow: hidden;
+  background-color: var(--color-bg-accent);
+  border-radius: var(--radius-full);
+}
+
+.sm {
+  width: var(--space-8);
+  height: var(--space-8);
+}
+
+.base {
+  width: var(--space-10);
+  height: var(--space-10);
+}
+
+.lg {
+  width: var(--space-12);
+  height: var(--space-12);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fallback {
+  @include mixins.flex-center;
+  @include mixins.text($size: "sm", $weight: "semibold");
+  width: 100%;
+  height: 100%;
+  color: var(--color-primary);
+}
+
+.placeholder {
+  width: 60%;
+  height: 60%;
+  fill: currentColor;
+}

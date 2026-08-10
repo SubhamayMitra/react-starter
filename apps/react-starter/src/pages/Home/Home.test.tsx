@@ -13,13 +13,6 @@ jest.mock("nova-ui", () => {
   return { Button: ButtonMock };
 });
 
-jest.mock("@/features/Counter/ConnectedCounter", () => {
-  function ConnectedCounterMock() {
-    return <div>Counter Component</div>;
-  }
-  return ConnectedCounterMock;
-});
-
 describe("Home", () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -50,11 +43,6 @@ describe("Home", () => {
     render(<Home />);
     fireEvent.click(screen.getByRole("button", { name: /click me/i }));
     expect(window.alert).toHaveBeenCalledWith("Button clicked!");
-  });
-
-  it("renders the Counter component", () => {
-    render(<Home />);
-    expect(screen.getByText("Counter Component")).toBeInTheDocument();
   });
 
   it("has correct class names for structure", () => {

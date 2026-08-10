@@ -1,13 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
 
-import counterReducer from "@/features/Counter/counterSlice";
-
 import { errorLoggerMiddleware } from "./middleware/errorLoggerMiddleware";
 
 export const store = configureStore({
-  reducer: {
-    counter: counterReducer,
-  },
+  reducer: {},
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(errorLoggerMiddleware),
 });

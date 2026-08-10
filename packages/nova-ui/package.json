@@ -22,7 +22,8 @@
     "src"
   ],
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "**/*.scss"
   ],
   "scripts": {
     "build": "tsup && tsup --format cjs --no-dts --no-clean",

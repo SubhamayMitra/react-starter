@@ -1,7 +1,25 @@
 import "./theme.scss";
 
 export { default as Button } from "./atoms/Button";
-export type { ButtonVariant } from "./atoms/Button";
+export type { ButtonVariant, ButtonSize, ButtonProps } from "./atoms/Button";
 
-export { default as Counter } from "./molecules/Counter";
-export type { CounterProps } from "./molecules/Counter";
+export { default as Input } from "./atoms/Input";
+export type { InputProps } from "./atoms/Input";
+
+export { default as Avatar } from "./atoms/Avatar";
+export type { AvatarProps, AvatarSize } from "./atoms/Avatar";
+
+export { default as CheckBox } from "./atoms/CheckBox";
+export type { CheckBoxProps } from "./atoms/CheckBox";
+
+export { default as Accordion } from "./molecules/Accordion";
+export type { AccordionProps, AccordionItem } from "./molecules/Accordion";
+
+export { default as Stepper } from "./molecules/Stepper";
+export type { StepperProps } from "./molecules/Stepper";
+
+export { default as Modal } from "./molecules/Modal";
+export type { ModalProps } from "./molecules/Modal";
+
+export { default as Popover } from "./molecules/Popover";
+export type { PopoverProps, PopoverPlacement } from "./molecules/Popover";

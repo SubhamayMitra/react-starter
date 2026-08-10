@@ -10,7 +10,7 @@ npm install nova-ui
 ```
 
 ```tsx
-import { Button, Counter } from "nova-ui";
+import { Button, Stepper } from "nova-ui";
 import "nova-ui/styles.css"; // once, at your app's entry point
 
 function Example() {
@@ -21,11 +21,7 @@ function Example() {
       <Button variant="primary" onClick={() => alert("clicked")}>
         Click me
       </Button>
-      <Counter
-        value={count}
-        onIncrement={() => setCount((c) => c + 1)}
-        onDecrement={() => setCount((c) => c - 1)}
-      />
+      <Stepper value={count} onChange={setCount} />
     </>
   );
 }
@@ -37,9 +33,8 @@ every component's compiled styles — import it once.
 ## Design principles
 
 - **Presentational, not connected.** Components take props and callbacks; they don't reach into
-  any particular state-management library. `Counter` is `value`/`onIncrement`/`onDecrement`, not
-  a Redux-connected component — wire it up to whatever state the consuming app uses in a thin
-  wrapper there.
+  any particular state-management library. `Stepper` is `value`/`onChange`, not a Redux-connected
+  component — wire it up to whatever state the consuming app uses in a thin wrapper there.
 - **Token-driven.** All styling reads from `src/tokens/` (colors, typography, spacing, borders,
   shadows, breakpoints, z-index) via the mixins in `src/mixins/`, not hardcoded values. Theming
   (e.g. dark mode) means overriding the CSS custom properties `theme.scss` emits — not editing

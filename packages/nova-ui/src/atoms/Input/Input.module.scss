@@ -1,0 +1,64 @@
+@use "../../mixins" as mixins;
+
+.field {
+  @include mixins.flex-column($gap: var(--space-1));
+  align-items: stretch;
+}
+
+.label {
+  @include mixins.text($size: "sm", $weight: "medium");
+  color: var(--color-text);
+}
+
+.input {
+  @include mixins.text($size: "base", $weight: "regular");
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text);
+  background-color: var(--color-bg-elevated);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-base);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-text-muted);
+  }
+
+  &:focus-visible {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-bg-accent);
+  }
+
+  &:disabled {
+    color: var(--color-text-muted);
+    background-color: var(--color-bg);
+    cursor: not-allowed;
+  }
+}
+
+.invalid {
+  border-color: var(--color-danger);
+
+  &:focus-visible {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px var(--color-bg-accent);
+  }
+}
+
+.helperText {
+  @include mixins.text($size: "sm", $weight: "regular");
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.errorText {
+  @include mixins.text($size: "sm", $weight: "regular");
+  margin: 0;
+  color: var(--color-danger);
+}

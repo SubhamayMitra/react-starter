@@ -81,9 +81,7 @@ src/
     NotFound/                  Rendered for unmatched routes (404)
     RouteError/                Rendered by React Router's errorElement on render/loader errors
   features/
-    Counter/
-      counterSlice.ts           Redux Toolkit slice
-      ConnectedCounter.tsx       Wires NovaUI's presentational Counter to this slice
+    (empty — add Redux Toolkit slices and their connected wrapper components here)
   store/
     index.ts                    configureStore() setup
     middleware/                  Custom Redux middleware (error logging)
@@ -146,7 +144,7 @@ in `src/routes/routes.tsx`.
   registering it in `store/index.ts`'s `reducer` map.
 - **NovaUI components are presentational** — they don't know about Redux. Where a NovaUI
   component needs app state, write a thin connected wrapper in the relevant `features/` folder
-  (see `ConnectedCounter.tsx`) rather than reaching into NovaUI to add a `useSelector` call.
+  rather than reaching into NovaUI to add a `useSelector` call.
 
 ## HTTP service layer (Axios)
 
@@ -169,7 +167,7 @@ export const getUser = (id: string) =>
 
 ## UI components
 
-All reusable UI (`Button`, `Counter`, ...) comes from the **[NovaUI](../../packages/nova-ui/README.md)**
+All reusable UI (`Button`, `Input`, ...) comes from the **[NovaUI](../../packages/nova-ui/README.md)**
 workspace, imported like any other package:
 
 ```tsx

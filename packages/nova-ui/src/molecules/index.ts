@@ -1,1 +1,11 @@
-export { default as Counter } from "./Counter";
+export { default as Accordion } from "./Accordion";
+export type { AccordionProps, AccordionItem } from "./Accordion";
+
+export { default as Stepper } from "./Stepper";
+export type { StepperProps } from "./Stepper";
+
+export { default as Modal } from "./Modal";
+export type { ModalProps } from "./Modal";
+
+export { default as Popover } from "./Popover";
+export type { PopoverProps, PopoverPlacement } from "./Popover";

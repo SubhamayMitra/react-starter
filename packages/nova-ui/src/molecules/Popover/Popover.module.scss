@@ -1,0 +1,24 @@
+@use "sass:map";
+@use "../../mixins" as mixins;
+@use "../../tokens/z-index" as zindex;
+
+.panel {
+  position: fixed;
+  z-index: map.get(zindex.$z-index, "dropdown");
+  width: max-content;
+  max-width: 20rem;
+  padding: var(--space-4);
+  background-color: var(--color-bg-elevated);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-base);
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.title {
+  @include mixins.text($size: "lg", $weight: "semibold");
+  margin: 0 0 var(--space-4);
+  color: var(--color-text);
+}

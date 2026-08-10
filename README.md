@@ -52,9 +52,8 @@ npm start                # dev server at http://localhost:3000
   `npm run dev -w nova-ui` in one terminal to rebuild NovaUI on change, alongside `npm start` in
   another.)
 - NovaUI itself has zero dependency on the app, Redux, or React Router — it ships presentational
-  components only. Where the app needs a connected version (e.g. `Counter` wired to Redux state),
-  that connection lives in the app (`apps/react-starter/src/features/Counter/ConnectedCounter.tsx`),
-  not in NovaUI.
+  components only. Where the app needs a connected version of a NovaUI component, that connection
+  lives in the app (a thin wrapper under `src/features/<Feature>/`), not in NovaUI.
 
 ## Commands that span both workspaces
 
@@ -97,7 +96,7 @@ Configured once at the root, via Husky, and apply repo-wide:
 
 feat: add user profile page
 fix(auth): handle expired refresh tokens
-docs(nova-ui): document the Counter component
+docs(nova-ui): document the Button component
 ```
 
 ## Continuous integration
