@@ -23,3 +23,6 @@ export type { ModalProps } from "./molecules/Modal";
 
 export { default as Popover } from "./molecules/Popover";
 export type { PopoverProps, PopoverPlacement } from "./molecules/Popover";
+
+export { default as Dropdown } from "./molecules/Dropdown";
+export type { DropdownProps, DropdownOption } from "./molecules/Dropdown";
