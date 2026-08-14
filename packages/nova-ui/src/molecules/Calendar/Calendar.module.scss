@@ -1,0 +1,205 @@
+@use "../../mixins" as mixins;
+
+$cell-size: 2.25rem;
+
+.calendar {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: calc(#{$cell-size} * 7 + var(--space-2) * 8);
+  padding: var(--space-3);
+  background-color: var(--color-bg-elevated);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-base);
+  box-shadow: var(--shadow-base);
+}
+
+.header {
+  @include mixins.flex-between;
+  padding: 0 var(--space-1);
+}
+
+.labelButton {
+  @include mixins.flex-center;
+  @include mixins.text($size: "base", $weight: "semibold");
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-text);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-bg);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-bg-accent);
+  }
+
+  &:disabled {
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+  }
+}
+
+.caret {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: var(--border-width-thick) solid currentColor;
+  border-bottom: var(--border-width-thick) solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.caretOpen {
+  transform: rotate(-135deg);
+}
+
+.navButtons {
+  @include mixins.flex-center;
+  gap: var(--space-1);
+}
+
+.navButton {
+  @include mixins.flex-center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  color: var(--color-text);
+  background: none;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-bg);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-bg-accent);
+  }
+
+  &:disabled {
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+  }
+}
+
+.arrowLeft,
+.arrowRight {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: var(--border-width-thick) solid currentColor;
+  border-bottom: var(--border-width-thick) solid currentColor;
+}
+
+.arrowLeft {
+  transform: rotate(135deg);
+}
+
+.arrowRight {
+  transform: rotate(-45deg);
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.weekRow {
+  display: grid;
+  grid-template-columns: repeat(7, $cell-size);
+  justify-content: space-between;
+}
+
+.weekday {
+  @include mixins.flex-center;
+  @include mixins.text($size: "xs", $weight: "medium");
+  height: 1.5rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.emptyCell {
+  width: $cell-size;
+  height: $cell-size;
+}
+
+.day {
+  @include mixins.flex-center;
+  @include mixins.text($size: "sm", $weight: "regular");
+  width: $cell-size;
+  height: $cell-size;
+  color: var(--color-text);
+  background: none;
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-bg);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-bg-accent);
+  }
+
+  &:disabled {
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+  }
+}
+
+.today {
+  border-color: var(--color-primary);
+}
+
+.selected {
+  color: var(--color-primary-contrast);
+  background-color: var(--color-primary);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+  }
+}
+
+.yearGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  max-height: calc(#{$cell-size} * 6);
+  padding: var(--space-1);
+  overflow-y: auto;
+}
+
+.yearOption {
+  @include mixins.flex-center;
+  @include mixins.text($size: "sm", $weight: "regular");
+  padding: var(--space-2) 0;
+  color: var(--color-text);
+  background: none;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-bg);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-bg-accent);
+  }
+
+  &:disabled {
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+  }
+}

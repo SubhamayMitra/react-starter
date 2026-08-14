@@ -26,3 +26,6 @@ export type { PopoverProps, PopoverPlacement } from "./molecules/Popover";
 
 export { default as Dropdown } from "./molecules/Dropdown";
 export type { DropdownProps, DropdownOption } from "./molecules/Dropdown";
+
+export { default as Calendar } from "./molecules/Calendar";
+export type { CalendarProps } from "./molecules/Calendar";
