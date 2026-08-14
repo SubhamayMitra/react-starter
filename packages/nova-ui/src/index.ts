@@ -21,6 +21,9 @@ export type { StepperProps } from "./molecules/Stepper";
 export { default as Modal } from "./molecules/Modal";
 export type { ModalProps } from "./molecules/Modal";
 
+export { default as Drawer } from "./molecules/Drawer";
+export type { DrawerProps, DrawerSide } from "./molecules/Drawer";
+
 export { default as Popover } from "./molecules/Popover";
 export type { PopoverProps, PopoverPlacement } from "./molecules/Popover";
 
@@ -29,3 +32,13 @@ export type { DropdownProps, DropdownOption } from "./molecules/Dropdown";
 
 export { default as Calendar } from "./molecules/Calendar";
 export type { CalendarProps } from "./molecules/Calendar";
+
+export { default as AppHeader } from "./organisms/AppHeader";
+export type {
+  AppHeaderProps,
+  AppHeaderNavItem,
+  AppHeaderCta,
+  AppHeaderSearch,
+  AppHeaderUser,
+  AppHeaderUserMenuItem,
+} from "./organisms/AppHeader";

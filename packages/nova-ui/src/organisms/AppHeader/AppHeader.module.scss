@@ -1,0 +1,247 @@
+@use "../../mixins" as mixins;
+
+.header {
+  width: 100%;
+  background-color: var(--color-bg-elevated);
+  border-bottom: var(--border-width-thin) solid var(--color-border);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+// Mobile-first: shown by default, hidden once the full nav row takes over.
+.menuButton {
+  @include mixins.flex-center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--color-text);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-bg);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-bg-accent);
+  }
+
+  @include mixins.respond-to("lg") {
+    display: none;
+  }
+}
+
+.hamburger {
+  position: relative;
+  display: block;
+  width: 1.125rem;
+  height: 2px;
+  background-color: currentColor;
+
+  &::before,
+  &::after {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    content: "";
+    background-color: currentColor;
+    transition:
+      transform 0.2s,
+      top 0.2s;
+  }
+
+  &::before {
+    top: -6px;
+  }
+
+  &::after {
+    top: 6px;
+  }
+}
+
+.hamburgerOpen {
+  background-color: transparent;
+
+  &::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  &::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+}
+
+.logo {
+  @include mixins.flex-center;
+  @include mixins.text($size: "lg", $weight: "semibold");
+  flex-shrink: 0;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+// Mobile-first: hidden by default, becomes the primary nav from "lg" up.
+.nav {
+  display: none;
+
+  @include mixins.respond-to("lg") {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-left: var(--space-4);
+  }
+}
+
+.navLink {
+  @include mixins.text($size: "sm", $weight: "medium");
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+
+  &:hover {
+    color: var(--color-text);
+    background-color: var(--color-bg);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-bg-accent);
+  }
+}
+
+.navLinkActive {
+  color: var(--color-primary);
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+// Mobile-first: hidden by default (reachable from the drawer instead),
+// appears inline from "md" up.
+.search {
+  display: none;
+
+  @include mixins.respond-to("md") {
+    display: block;
+    width: 14rem;
+  }
+}
+
+.searchForm {
+  width: 100%;
+}
+
+// Mobile-first: hidden by default (reachable from the drawer instead),
+// appears inline from "lg" up, alongside the full nav row.
+.cta {
+  display: none;
+
+  @include mixins.respond-to("lg") {
+    display: inline-flex;
+  }
+}
+
+.userMenu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatarButton {
+  padding: 0;
+  line-height: 0;
+  background: none;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-bg-accent);
+  }
+}
+
+.userMenuPanel {
+  min-width: 12rem;
+}
+
+.userMenuList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.userMenuItem {
+  @include mixins.text($size: "sm", $weight: "regular");
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text);
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-bg);
+  }
+
+  &:focus-visible {
+    outline: none;
+    background-color: var(--color-bg);
+  }
+}
+
+.drawerNavList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.drawerNavLink {
+  @include mixins.text($size: "base", $weight: "medium");
+  display: block;
+  padding: var(--space-3);
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+
+  &:hover {
+    background-color: var(--color-bg);
+  }
+
+  &:focus-visible {
+    outline: none;
+    background-color: var(--color-bg);
+  }
+}
+
+.drawerSearch {
+  margin-bottom: var(--space-4);
+}
+
+.drawerCta {
+  width: 100%;
+}

@@ -1,0 +1,129 @@
+@use "sass:map";
+@use "../../mixins" as mixins;
+@use "../../tokens/z-index" as zindex;
+
+@keyframes drawer-slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: map.get(zindex.$z-index, "modal");
+  display: flex;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.left {
+  justify-content: flex-start;
+}
+
+.right {
+  justify-content: flex-end;
+}
+
+.panel {
+  // border-box so the 75% width includes the panel's own padding — without
+  // this, padding is added on top of 75%, and the rendered width overshoots
+  // (more so on narrow screens, where the fixed padding is a bigger share).
+  box-sizing: border-box;
+  width: 75%;
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--space-6);
+  background-color: var(--color-bg-elevated);
+  box-shadow: var(--shadow-lg);
+  animation-duration: 0.22s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+
+  &.left {
+    animation-name: drawer-slide-in-left;
+  }
+
+  &.right {
+    animation-name: drawer-slide-in-right;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.panelHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  @include mixins.text($size: "lg", $weight: "semibold");
+  flex: 1;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.closeButton {
+  @include mixins.flex-center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  margin-left: auto;
+  padding: 0;
+  color: var(--color-text);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-bg);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-bg-accent);
+  }
+}
+
+.closeIcon {
+  position: relative;
+  width: 0.875rem;
+  height: 0.875rem;
+
+  &::before,
+  &::after {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    content: "";
+    background-color: currentColor;
+  }
+
+  &::before {
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  &::after {
+    transform: translateY(-50%) rotate(-45deg);
+  }
+}
