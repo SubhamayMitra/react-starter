@@ -1,0 +1,142 @@
+@use "../../mixins" as mixins;
+
+.fab {
+  @include mixins.flex-center;
+  @include mixins.text($size: "base", $weight: "semibold");
+  flex-shrink: 0;
+  gap: var(--space-2);
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: var(--border-width-none) solid transparent;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-base);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s,
+    filter 0.2s;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    box-shadow: var(--shadow-lg);
+    outline: none;
+  }
+
+  &:active:not(:disabled) {
+    box-shadow: var(--shadow-base);
+  }
+
+  &:disabled {
+    color: var(--color-text-muted);
+    background-color: var(--color-border);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+}
+
+// Sizes — mirrors MUI's Fab `size` prop (default is "large", applied above).
+.small {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.medium {
+  width: 3rem;
+  height: 3rem;
+}
+
+// Shape — mirrors MUI's Fab `variant` prop: the pill-shaped, icon+label form.
+.extended {
+  width: auto;
+  height: 3rem;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-full);
+
+  &.small {
+    height: 2.25rem;
+    padding: 0 var(--space-4);
+  }
+
+  &.medium {
+    height: 2.75rem;
+    padding: 0 var(--space-5);
+  }
+}
+
+// Colors — mirrors MUI's Fab `color` prop. "danger" stands in for MUI's
+// "error" to match this library's existing semantic-color naming.
+.default {
+  color: var(--color-text);
+  background-color: var(--color-bg-elevated);
+  border-color: var(--color-border);
+  border-width: var(--border-width-thin);
+}
+
+.inherit {
+  color: inherit;
+  background-color: inherit;
+  box-shadow: none;
+}
+
+.primary {
+  color: var(--color-primary-contrast);
+  background-color: var(--color-primary);
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background-color: var(--color-primary-hover);
+  }
+}
+
+.secondary {
+  color: var(--color-text-inverse);
+  background-color: var(--color-bg-inverse);
+}
+
+.success {
+  background-color: var(--color-success);
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    filter: brightness(90%);
+  }
+}
+
+.danger {
+  background-color: var(--color-danger);
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background-color: var(--color-danger-hover);
+  }
+}
+
+.warning {
+  color: var(--color-text);
+  background-color: var(--color-warning);
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    filter: brightness(90%);
+  }
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1.5em;
+  height: 1.5em;
+
+  svg,
+  img {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

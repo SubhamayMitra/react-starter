@@ -3,6 +3,9 @@ import "./theme.scss";
 export { default as Button } from "./atoms/Button";
 export type { ButtonVariant, ButtonSize, ButtonProps } from "./atoms/Button";
 
+export { default as Fab } from "./atoms/Fab";
+export type { FabVariant, FabSize, FabColor, FabProps } from "./atoms/Fab";
+
 export { default as Input } from "./atoms/Input";
 export type { InputProps } from "./atoms/Input";
 

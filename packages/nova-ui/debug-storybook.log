@@ -1,0 +1,27 @@
+[17:37:52.060] [INFO] storybook v10.5.7
+[17:37:57.034] [DEBUG] Getting package.json info for /Users/subhamaymitra/Documents/Workspace/Scaffolding/react-starter/packages/nova-ui/package.json...
+[17:38:00.460] [INFO] Starting...
+[17:38:01.410] [DEBUG] Starting preview..
+[17:38:01.477] [INFO] Addon-docs: using MDX3
+[17:38:01.564] [INFO] Using implicit CSS loaders
+[17:38:02.639] [INFO] Using default Webpack5 setup
+[17:38:08.571] [DEBUG] Using tsconfig paths for react-docgen
+[17:38:57.308] [DEBUG] Change detection enabled.
+[17:38:57.341] [WARN] Force closed preview build
+[17:38:57.359] [ERROR] [38;2;241;97;97mError: listen EADDRINUSE: address already in use :::6007[39m
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at Server.listen (node:net:2102:7)
+    at _Polka.listen (file:///Users/subhamaymitra/Documents/Workspace/Scaffolding/react-starter/node_modules/storybook/dist/core-server/index.js:10304:110)
+    at file:///Users/subhamaymitra/Documents/Workspace/Scaffolding/react-starter/node_modules/storybook/dist/core-server/index.js:11245:39
+    at new Promise (<anonymous>)
+    at storybookDevServer (file:///Users/subhamaymitra/Documents/Workspace/Scaffolding/react-starter/node_modules/storybook/dist/core-server/index.js:11244:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async buildOrThrow (file:///Users/subhamaymitra/Documents/Workspace/Scaffolding/react-starter/node_modules/storybook/dist/core-server/index.js:8331:12)
+    at async buildDevStandalone (file:///Users/subhamaymitra/Documents/Workspace/Scaffolding/react-starter/node_modules/storybook/dist/core-server/index.js:11990:41)
+    at async withTelemetry (file:///Users/subhamaymitra/Documents/Workspace/Scaffolding/react-starter/node_modules/storybook/dist/_node-chunks/chunk-XYZ5NBEV.js:1785:12)
+    at async dev (file:///Users/subhamaymitra/Documents/Workspace/Scaffolding/react-starter/node_modules/storybook/dist/bin/core.js:3850:3)
+    at async _Command.<anonymous> (file:///Users/subhamaymitra/Documents/Workspace/Scaffolding/react-starter/node_modules/storybook/dist/bin/core.js:3958:3)
+[17:38:57.365] [WARN] Broken build, fix the error above.
+You may need to refresh the browser.
+[17:38:58.209] [DEBUG] Change detection graph built: 13 stories, 46 deps tracked, 799ms
