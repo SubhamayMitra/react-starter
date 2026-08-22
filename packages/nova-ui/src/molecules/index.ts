@@ -15,3 +15,6 @@ export type { DropdownProps, DropdownOption } from "./Dropdown";
 
 export { default as Alert } from "./Alert";
 export type { AlertVariant, AlertProps } from "./Alert";
+
+export { default as Breadcrumb } from "./Breadcrumb";
+export type { BreadcrumbItem, BreadcrumbProps } from "./Breadcrumb";

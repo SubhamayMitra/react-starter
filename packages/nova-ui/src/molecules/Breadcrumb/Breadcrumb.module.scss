@@ -1,0 +1,53 @@
+@use "../../mixins" as mixins;
+
+.breadcrumb {
+  display: block;
+}
+
+.list {
+  @include mixins.flex-center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  @include mixins.flex-center;
+  gap: var(--space-1);
+
+  &:not(:last-child)::after {
+    @include mixins.text($size: "sm", $weight: "regular");
+    color: var(--color-text-muted);
+    content: "/";
+  }
+}
+
+.link {
+  @include mixins.text($size: "sm", $weight: "regular");
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+
+  &:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-bg-accent);
+  }
+}
+
+.current {
+  @include mixins.text($size: "sm", $weight: "medium");
+  color: var(--color-text);
+}
+
+.ellipsis {
+  @include mixins.text($size: "sm", $weight: "regular");
+  color: var(--color-text-muted);
+}

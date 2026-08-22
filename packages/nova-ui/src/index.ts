@@ -47,6 +47,9 @@ export type { CalendarProps } from "./molecules/Calendar";
 export { default as Alert } from "./molecules/Alert";
 export type { AlertVariant, AlertProps } from "./molecules/Alert";
 
+export { default as Breadcrumb } from "./molecules/Breadcrumb";
+export type { BreadcrumbItem, BreadcrumbProps } from "./molecules/Breadcrumb";
+
 export { default as AppHeader } from "./organisms/AppHeader";
 export type {
   AppHeaderProps,
