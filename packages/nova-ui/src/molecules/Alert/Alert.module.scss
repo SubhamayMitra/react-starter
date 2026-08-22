@@ -1,0 +1,131 @@
+@use "../../mixins" as mixins;
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--color-bg-elevated);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-base);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.125rem;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.content {
+  @include mixins.flex-column($gap: var(--space-1));
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  @include mixins.text($size: "base", $weight: "semibold");
+  margin: 0;
+  color: var(--color-text);
+}
+
+.message {
+  @include mixins.text($size: "sm", $weight: "regular");
+  color: var(--color-text-muted);
+}
+
+.closeButton {
+  @include mixins.flex-center;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-bg-accent);
+  }
+}
+
+.closeIcon {
+  position: relative;
+  width: 0.75rem;
+  height: 0.75rem;
+
+  &::before,
+  &::after {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    content: "";
+    background-color: currentColor;
+  }
+
+  &::before {
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  &::after {
+    transform: translateY(-50%) rotate(-45deg);
+  }
+}
+
+// Variants — each pairs a tinted background with the matching darker
+// semantic shade for the border/icon/title so the alert stays legible
+// against its own background (mirrors Fab's color set, plus "info").
+.info {
+  background-color: var(--color-info-bg);
+  border-color: var(--color-primary);
+
+  .icon,
+  .title {
+    color: var(--color-primary-hover);
+  }
+}
+
+.success {
+  background-color: var(--color-success-bg);
+  border-color: var(--color-success);
+
+  .icon,
+  .title {
+    color: var(--color-success-hover);
+  }
+}
+
+.warning {
+  background-color: var(--color-warning-bg);
+  border-color: var(--color-warning);
+
+  .icon,
+  .title {
+    color: var(--color-warning-hover);
+  }
+}
+
+.danger {
+  background-color: var(--color-danger-bg);
+  border-color: var(--color-danger);
+
+  .icon,
+  .title {
+    color: var(--color-danger-hover);
+  }
+}

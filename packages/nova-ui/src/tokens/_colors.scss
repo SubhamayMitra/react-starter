@@ -63,6 +63,12 @@ $semantic: (
   "primary-contrast": $white,
   "danger": map.get($red, "500"),
   "danger-hover": map.get($red, "700"),
+  "danger-bg": map.get($red, "50"),
   "success": map.get($green, "500"),
+  "success-hover": map.get($green, "700"),
+  "success-bg": map.get($green, "50"),
   "warning": map.get($yellow, "500"),
+  "warning-hover": map.get($yellow, "700"),
+  "warning-bg": map.get($yellow, "50"),
+  "info-bg": map.get($blue, "50"),
 );

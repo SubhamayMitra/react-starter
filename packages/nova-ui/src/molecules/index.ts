@@ -12,3 +12,6 @@ export type { PopoverProps, PopoverPlacement } from "./Popover";
 
 export { default as Dropdown } from "./Dropdown";
 export type { DropdownProps, DropdownOption } from "./Dropdown";
+
+export { default as Alert } from "./Alert";
+export type { AlertVariant, AlertProps } from "./Alert";

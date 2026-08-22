@@ -36,6 +36,9 @@ export type { DropdownProps, DropdownOption } from "./molecules/Dropdown";
 export { default as Calendar } from "./molecules/Calendar";
 export type { CalendarProps } from "./molecules/Calendar";
 
+export { default as Alert } from "./molecules/Alert";
+export type { AlertVariant, AlertProps } from "./molecules/Alert";
+
 export { default as AppHeader } from "./organisms/AppHeader";
 export type {
   AppHeaderProps,
