@@ -1,0 +1,114 @@
+@use "sass:map";
+@use "../../mixins" as mixins;
+@use "../../tokens/z-index" as zindex;
+
+.wrapper {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.badge {
+  @include mixins.flex-center;
+  @include mixins.text($size: "xs", $weight: "semibold");
+  box-sizing: border-box;
+  min-width: var(--space-5);
+  height: var(--space-5);
+  padding: 0 var(--space-2);
+  color: var(--color-text);
+  background-color: var(--color-border);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+// Colors — mirrors Fab's semantic color set (see Fab.module.scss).
+.primary {
+  color: var(--color-primary-contrast);
+  background-color: var(--color-primary);
+}
+
+.secondary {
+  color: var(--color-text-inverse);
+  background-color: var(--color-bg-inverse);
+}
+
+.success {
+  color: var(--color-primary-contrast);
+  background-color: var(--color-success);
+}
+
+.danger {
+  color: var(--color-primary-contrast);
+  background-color: var(--color-danger);
+}
+
+.warning {
+  color: var(--color-text);
+  background-color: var(--color-warning);
+}
+
+// Sizes.
+.sm {
+  min-width: var(--space-4);
+  height: var(--space-4);
+  padding: 0 var(--space-1);
+  font-size: 0.625rem;
+}
+
+.lg {
+  min-width: var(--space-6);
+  height: var(--space-6);
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+// A dot has no content, so it collapses to a small filled circle instead
+// of the min-width/padding box used for text or numeric content.
+.dot {
+  min-width: var(--space-2);
+  width: var(--space-2);
+  height: var(--space-2);
+  padding: 0;
+
+  &.sm {
+    width: var(--space-1);
+    height: var(--space-1);
+  }
+
+  &.lg {
+    width: var(--space-3);
+    height: var(--space-3);
+  }
+}
+
+// Positions the badge over a corner of the anchor it wraps, with a ring
+// matching the page background so it visually "cuts out" of the anchor.
+.overlay {
+  position: absolute;
+  z-index: map.get(zindex.$z-index, "base") + 1;
+  border: var(--border-width-thick) solid var(--color-bg-elevated);
+}
+
+.top-right {
+  top: 0;
+  right: 0;
+  transform: translate(35%, -35%);
+}
+
+.top-left {
+  top: 0;
+  left: 0;
+  transform: translate(-35%, -35%);
+}
+
+.bottom-right {
+  right: 0;
+  bottom: 0;
+  transform: translate(35%, 35%);
+}
+
+.bottom-left {
+  bottom: 0;
+  left: 0;
+  transform: translate(-35%, 35%);
+}

@@ -15,6 +15,14 @@ export type { AvatarProps, AvatarSize } from "./atoms/Avatar";
 export { default as CheckBox } from "./atoms/CheckBox";
 export type { CheckBoxProps } from "./atoms/CheckBox";
 
+export { default as Badge } from "./atoms/Badge";
+export type {
+  BadgeVariant,
+  BadgeSize,
+  BadgePlacement,
+  BadgeProps,
+} from "./atoms/Badge";
+
 export { default as Accordion } from "./molecules/Accordion";
 export type { AccordionProps, AccordionItem } from "./molecules/Accordion";
 

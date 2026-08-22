@@ -9,3 +9,11 @@ export type { AvatarProps, AvatarSize } from "./Avatar";
 
 export { default as CheckBox } from "./CheckBox";
 export type { CheckBoxProps } from "./CheckBox";
+
+export { default as Badge } from "./Badge";
+export type {
+  BadgeVariant,
+  BadgeSize,
+  BadgePlacement,
+  BadgeProps,
+} from "./Badge";
