@@ -50,6 +50,9 @@ export type { AlertVariant, AlertProps } from "./molecules/Alert";
 export { default as Breadcrumb } from "./molecules/Breadcrumb";
 export type { BreadcrumbItem, BreadcrumbProps } from "./molecules/Breadcrumb";
 
+export { default as Card } from "./molecules/Card";
+export type { CardVariant, CardPadding, CardProps } from "./molecules/Card";
+
 export { default as AppHeader } from "./organisms/AppHeader";
 export type {
   AppHeaderProps,

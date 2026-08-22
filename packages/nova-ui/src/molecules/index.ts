@@ -18,3 +18,6 @@ export type { AlertVariant, AlertProps } from "./Alert";
 
 export { default as Breadcrumb } from "./Breadcrumb";
 export type { BreadcrumbItem, BreadcrumbProps } from "./Breadcrumb";
+
+export { default as Card } from "./Card";
+export type { CardVariant, CardPadding, CardProps } from "./Card";
