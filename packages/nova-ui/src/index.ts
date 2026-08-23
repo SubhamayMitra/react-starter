@@ -23,6 +23,9 @@ export type {
   BadgeProps,
 } from "./atoms/Badge";
 
+export { default as Slider } from "./atoms/Slider";
+export type { SliderProps } from "./atoms/Slider";
+
 export { default as Accordion } from "./molecules/Accordion";
 export type { AccordionProps, AccordionItem } from "./molecules/Accordion";
 
