@@ -1,0 +1,52 @@
+@use "sass:map";
+@use "../../mixins" as mixins;
+@use "../../tokens/z-index" as zindex;
+
+.trigger {
+  display: inline-block;
+}
+
+.tooltip {
+  @include mixins.text($size: "sm", $weight: "regular");
+  position: fixed;
+  z-index: map.get(zindex.$z-index, "toast");
+  max-width: 16rem;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-inverse);
+  background-color: var(--color-bg-inverse);
+  border-radius: var(--radius-base);
+  box-shadow: var(--shadow-base);
+  pointer-events: none;
+
+  &::after {
+    position: absolute;
+    width: 0.5rem;
+    height: 0.5rem;
+    content: "";
+    background-color: inherit;
+  }
+}
+
+.top::after {
+  bottom: -0.1875rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.bottom::after {
+  top: -0.1875rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.left::after {
+  top: 50%;
+  right: -0.1875rem;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.right::after {
+  top: 50%;
+  left: -0.1875rem;
+  transform: translateY(-50%) rotate(45deg);
+}

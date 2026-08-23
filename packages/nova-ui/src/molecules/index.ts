@@ -21,3 +21,6 @@ export type { BreadcrumbItem, BreadcrumbProps } from "./Breadcrumb";
 
 export { default as Card } from "./Card";
 export type { CardVariant, CardPadding, CardProps } from "./Card";
+
+export { default as Tooltip } from "./Tooltip";
+export type { TooltipPlacement, TooltipProps } from "./Tooltip";
